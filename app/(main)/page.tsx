@@ -10,7 +10,7 @@ import Footer from "@/components/sections/footer/page";
 
 export default function Home() {
   return (
-    <div className="min-h-screen">
+    <main className="min-h-screen">
       {/* Hero Section */}
       <Hero />
       <About />
@@ -21,6 +21,6 @@ export default function Home() {
       <ServicesCards />
       <Works />
       <Footer />
-    </div>
+    </main>
   );
 }
