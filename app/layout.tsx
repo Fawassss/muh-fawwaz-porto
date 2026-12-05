@@ -3,6 +3,8 @@ import { Geist, Geist_Mono, Playfair_Display } from "next/font/google";
 import "./globals.css";
 
 import SmoothScroll from "@/components/SmoothScroll";
+import PageTransition from "@/components/ui/PageTransition";
+import Preloader from "@/components/ui/Preloader";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -37,7 +39,11 @@ export default function RootLayout({
         suppressHydrationWarning
       >
         <SmoothScroll>
-          {children}
+          <Preloader>
+            <PageTransition>
+              {children}
+            </PageTransition>
+          </Preloader>
         </SmoothScroll>
       </body>
     </html>
