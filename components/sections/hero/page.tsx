@@ -123,10 +123,10 @@ export default function Hero() {
         <div ref={contentRef} className="flex h-full w-full flex-col relative z-20">
           {/* Header */}
           <header className="grid w-full grid-cols-2 items-start gap-4 text-[11px] font-bold uppercase leading-tight tracking-tight text-zinc-950 sm:grid-cols-3 sm:text-xs md:text-sm lg:text-[max(0.8vw,0.75rem)]">
-            <div data-puzzle-header className="flex flex-col will-change-transform">
+            <h1 data-puzzle-header className="flex flex-col will-change-transform">
               <span>Muh Fawwaz</span>
-              <span className="font-medium  text-zinc-400">Digital Designer</span>
-            </div>
+              <span className="font-medium text-zinc-400">Digital Designer</span>
+            </h1>
             <div data-puzzle-header className="hidden flex-col text-center will-change-transform sm:flex">
               <span>Designing at</span>
               <span className="font-medium text-zinc-400">Visions Design</span>
@@ -145,7 +145,10 @@ export default function Hero() {
           */}
           <div className="mt-8 grid w-full grid-cols-[1fr_auto] gap-x-6 gap-y-3 sm:mt-0 sm:block">
             {/* Giant Typography */}
-            <div className="contents text-[17vw] font-normal leading-none tracking-tighter text-zinc-900 sm:mt-[4vh] sm:flex sm:w-full sm:justify-between sm:text-[15vw]">
+            <div
+              aria-hidden="true"
+              className="contents text-[17vw] font-normal leading-none tracking-tighter text-zinc-900 sm:mt-[4vh] sm:flex sm:w-full sm:justify-between sm:text-[15vw]"
+            >
               <span data-puzzle-left className="inline-block will-change-transform">F/</span>
               <span data-puzzle-right className="inline-block will-change-transform">/WZ</span>
             </div>
