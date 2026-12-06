@@ -35,13 +35,18 @@ const PhilosophyWave = ({ sentences = ["Telling Stories", "Through Design"] }: P
             const sentenceEls = gsap.utils.toArray<HTMLElement>("[data-sentence]", section);
             if (sentenceEls.length < 2) return;
 
+            sentenceEls.slice(1).forEach((el) => {
+                const elLetters = el.querySelectorAll("[data-letter]");
+                gsap.set(el, { yPercent: 50, y: "50vh" });
+                gsap.set(elLetters, { yPercent: 50, y: "50vh" });
+            });
+
             const tl = gsap.timeline({
                 scrollTrigger: {
                     trigger: section,
                     start: "top top",
                     end: "bottom bottom",
                     scrub: true, // smoothing comes from Lenis, same as the reference
-                    invalidateOnRefresh: true, // recompute vh-based values on resize
                 },
             });
 
@@ -57,8 +62,8 @@ const PhilosophyWave = ({ sentences = ["Telling Stories", "Through Design"] }: P
                 tl.to(letters, { yPercent: -50, y: "-80vh", stagger: -0.03, ease: "power2.in" }, "<");
 
                 // Next sentence arrives from the bottom into the center
-                tl.from(next, { yPercent: 50, y: "50vh", ease: "power4.out" }, "<");
-                tl.from(nextLetters, { yPercent: 50, y: "50vh", stagger: -0.03, ease: "power2.out" }, "<");
+                tl.to(next, { yPercent: 0, y: 0, ease: "power4.out" }, "<");
+                tl.to(nextLetters, { yPercent: 0, y: 0, stagger: -0.03, ease: "power2.out" }, "<");
             });
         },
         { scope: sectionRef, dependencies: [sentences.join("|")], revertOnUpdate: true }
